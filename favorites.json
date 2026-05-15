@@ -2,6 +2,10 @@
   "version": 2,
   "items": [
     {
+      "name": "App.razor",
+      "path": "src\\ModularMonolith.BlazorApp\\Components\\App.razor"
+    },
+    {
       "name": "CurrencyHasChangedIntegrationEventHandler.cs",
       "path": "src\\ModularMonolith.APIs\\BoundedContexts\\Shopping\\IntegrationEventHandlers\\CurrencyHasChangedIntegrationEventHandler.cs"
     },
@@ -10,8 +14,20 @@
       "path": "src\\ModularMonolith.APIs\\BoundedContexts\\BoardGames\\EndPoints\\GetGames.cs"
     },
     {
+      "name": "GetGamesFromListQuery.cs",
+      "path": "src\\ModularMonolith.APIs\\BoundedContexts\\BoardGames\\Queries\\GetGamesFromListQuery.cs"
+    },
+    {
+      "name": "GetGamesFromListQueryHandler.cs",
+      "path": "src\\ModularMonolith.APIs\\BoundedContexts\\BoardGames\\Queries\\GetGamesFromListQueryHandler.cs"
+    },
+    {
       "name": "GetGamesQueryHandler.cs",
       "path": "src\\ModularMonolith.APIs\\BoundedContexts\\BoardGames\\Queries\\GetGamesQueryHandler.cs"
+    },
+    {
+      "name": "UsesIntegrationEvents.razor",
+      "path": "src\\ModularMonolith.BlazorApp\\Components\\IntegrationEvents\\UsesIntegrationEvents.razor"
     }
   ]
 }
