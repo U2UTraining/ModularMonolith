@@ -1,0 +1,94 @@
+services:
+  docker-env-dashboard:
+    image: "mcr.microsoft.com/dotnet/nightly/aspire-dashboard:latest"
+    ports:
+      - "18888"
+    expose:
+      - "18889"
+      - "18890"
+    networks:
+      - "aspire"
+    restart: "always"
+  migrationservice:
+    image: "${MIGRATIONSERVICE_IMAGE}"
+    environment:
+      OTEL_DOTNET_EXPERIMENTAL_OTLP_RETRY: "in_memory"
+      ConnectionStrings__mm-currency-db: "Server=tcp:${SQL_OUTPUTS_SQLSERVERFQDN},1433;Encrypt=True;Authentication=\"Active Directory Default\";Database=mm-currency-db"
+      MM_CURRENCY_DB_HOST: "${SQL_OUTPUTS_SQLSERVERFQDN}"
+      MM_CURRENCY_DB_PORT: "1433"
+      MM_CURRENCY_DB_URI: "mssql://${SQL_OUTPUTS_SQLSERVERFQDN}:1433/mm-currency-db"
+      MM_CURRENCY_DB_JDBCCONNECTIONSTRING: "jdbc:sqlserver://${SQL_OUTPUTS_SQLSERVERFQDN}:1433;database=mm-currency-db;encrypt=true;trustServerCertificate=false"
+      MM_CURRENCY_DB_DATABASENAME: "mm-currency-db"
+      ConnectionStrings__mm-games-db: "Server=tcp:${SQL_OUTPUTS_SQLSERVERFQDN},1433;Encrypt=True;Authentication=\"Active Directory Default\";Database=mm-games-db"
+      MM_GAMES_DB_HOST: "${SQL_OUTPUTS_SQLSERVERFQDN}"
+      MM_GAMES_DB_PORT: "1433"
+      MM_GAMES_DB_URI: "mssql://${SQL_OUTPUTS_SQLSERVERFQDN}:1433/mm-games-db"
+      MM_GAMES_DB_JDBCCONNECTIONSTRING: "jdbc:sqlserver://${SQL_OUTPUTS_SQLSERVERFQDN}:1433;database=mm-games-db;encrypt=true;trustServerCertificate=false"
+      MM_GAMES_DB_DATABASENAME: "mm-games-db"
+      ConnectionStrings__mm-shopping-db: "Server=tcp:${SQL_OUTPUTS_SQLSERVERFQDN},1433;Encrypt=True;Authentication=\"Active Directory Default\";Database=mm-shopping-db"
+      MM_SHOPPING_DB_HOST: "${SQL_OUTPUTS_SQLSERVERFQDN}"
+      MM_SHOPPING_DB_PORT: "1433"
+      MM_SHOPPING_DB_URI: "mssql://${SQL_OUTPUTS_SQLSERVERFQDN}:1433/mm-shopping-db"
+      MM_SHOPPING_DB_JDBCCONNECTIONSTRING: "jdbc:sqlserver://${SQL_OUTPUTS_SQLSERVERFQDN}:1433;database=mm-shopping-db;encrypt=true;trustServerCertificate=false"
+      MM_SHOPPING_DB_DATABASENAME: "mm-shopping-db"
+      OTEL_EXPORTER_OTLP_ENDPOINT: "http://docker-env-dashboard:18889"
+      OTEL_EXPORTER_OTLP_PROTOCOL: "grpc"
+      OTEL_SERVICE_NAME: "migrationservice"
+    networks:
+      - "aspire"
+  modular-monolith-apis:
+    image: "${MODULAR_MONOLITH_APIS_IMAGE}"
+    environment:
+      OTEL_DOTNET_EXPERIMENTAL_OTLP_RETRY: "in_memory"
+      ASPNETCORE_FORWARDEDHEADERS_ENABLED: "true"
+      HTTP_PORTS: "${MODULAR_MONOLITH_APIS_PORT}"
+      ConnectionStrings__mm-currency-db: "Server=tcp:${SQL_OUTPUTS_SQLSERVERFQDN},1433;Encrypt=True;Authentication=\"Active Directory Default\";Database=mm-currency-db"
+      MM_CURRENCY_DB_HOST: "${SQL_OUTPUTS_SQLSERVERFQDN}"
+      MM_CURRENCY_DB_PORT: "1433"
+      MM_CURRENCY_DB_URI: "mssql://${SQL_OUTPUTS_SQLSERVERFQDN}:1433/mm-currency-db"
+      MM_CURRENCY_DB_JDBCCONNECTIONSTRING: "jdbc:sqlserver://${SQL_OUTPUTS_SQLSERVERFQDN}:1433;database=mm-currency-db;encrypt=true;trustServerCertificate=false"
+      MM_CURRENCY_DB_DATABASENAME: "mm-currency-db"
+      ConnectionStrings__mm-games-db: "Server=tcp:${SQL_OUTPUTS_SQLSERVERFQDN},1433;Encrypt=True;Authentication=\"Active Directory Default\";Database=mm-games-db"
+      MM_GAMES_DB_HOST: "${SQL_OUTPUTS_SQLSERVERFQDN}"
+      MM_GAMES_DB_PORT: "1433"
+      MM_GAMES_DB_URI: "mssql://${SQL_OUTPUTS_SQLSERVERFQDN}:1433/mm-games-db"
+      MM_GAMES_DB_JDBCCONNECTIONSTRING: "jdbc:sqlserver://${SQL_OUTPUTS_SQLSERVERFQDN}:1433;database=mm-games-db;encrypt=true;trustServerCertificate=false"
+      MM_GAMES_DB_DATABASENAME: "mm-games-db"
+      ConnectionStrings__mm-shopping-db: "Server=tcp:${SQL_OUTPUTS_SQLSERVERFQDN},1433;Encrypt=True;Authentication=\"Active Directory Default\";Database=mm-shopping-db"
+      MM_SHOPPING_DB_HOST: "${SQL_OUTPUTS_SQLSERVERFQDN}"
+      MM_SHOPPING_DB_PORT: "1433"
+      MM_SHOPPING_DB_URI: "mssql://${SQL_OUTPUTS_SQLSERVERFQDN}:1433/mm-shopping-db"
+      MM_SHOPPING_DB_JDBCCONNECTIONSTRING: "jdbc:sqlserver://${SQL_OUTPUTS_SQLSERVERFQDN}:1433;database=mm-shopping-db;encrypt=true;trustServerCertificate=false"
+      MM_SHOPPING_DB_DATABASENAME: "mm-shopping-db"
+      OTEL_EXPORTER_OTLP_ENDPOINT: "http://docker-env-dashboard:18889"
+      OTEL_EXPORTER_OTLP_PROTOCOL: "grpc"
+      OTEL_SERVICE_NAME: "modular-monolith-apis"
+    expose:
+      - "${MODULAR_MONOLITH_APIS_PORT}"
+    depends_on:
+      migrationservice:
+        condition: "service_completed_successfully"
+    networks:
+      - "aspire"
+  modular-monolith-ui:
+    image: "${MODULAR_MONOLITH_UI_IMAGE}"
+    environment:
+      OTEL_DOTNET_EXPERIMENTAL_OTLP_RETRY: "in_memory"
+      ASPNETCORE_FORWARDEDHEADERS_ENABLED: "true"
+      HTTP_PORTS: "${MODULAR_MONOLITH_UI_PORT}"
+      MODULAR_MONOLITH_APIS_HTTP: "http://modular-monolith-apis:${MODULAR_MONOLITH_APIS_PORT}"
+      services__modular-monolith-apis__http__0: "http://modular-monolith-apis:${MODULAR_MONOLITH_APIS_PORT}"
+      MODULAR_MONOLITH_APIS_HTTPS: "https://modular-monolith-apis:${MODULAR_MONOLITH_APIS_PORT}"
+      OTEL_EXPORTER_OTLP_ENDPOINT: "http://docker-env-dashboard:18889"
+      OTEL_EXPORTER_OTLP_PROTOCOL: "grpc"
+      OTEL_SERVICE_NAME: "modular-monolith-ui"
+    expose:
+      - "${MODULAR_MONOLITH_UI_PORT}"
+    depends_on:
+      modular-monolith-apis:
+        condition: "service_started"
+    networks:
+      - "aspire"
+networks:
+  aspire:
+    driver: "bridge"

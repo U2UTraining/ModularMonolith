@@ -1,4 +1,6 @@
 using Aspire.Hosting.Azure;
+using Aspire.Hosting.Docker;
+
 using Microsoft.Extensions.Hosting;
 using ModularMonolith.Smtp4Dev.Hosting;
 
@@ -59,7 +61,11 @@ internal static class Program
       IResourceBuilder<Smtp4DevResource> smtp4dev = 
         builder.AddSmtp4dev(name: "smtp4dev", httpPort: 5000, smtpPort: 5001);
       _ = apis.WithReference(smtp4dev);
+
     }
+      // Allow docker compose
+      IResourceBuilder<DockerComposeEnvironmentResource> compose = 
+        builder.AddDockerComposeEnvironment("docker-env");
 
     builder.Build().Run();
   }
