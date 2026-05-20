@@ -1,6 +1,6 @@
 <Project>
   <PropertyGroup>
-    <TargetFramework>net10.0</TargetFramework>
+    <TargetFramework>net11.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <LangVersion>latest</LangVersion>
@@ -10,6 +10,6 @@
 
   <!-- Aspire -->
   <PropertyGroup>
-    <AspireVersion>13.2.0</AspireVersion>
+    <AspireVersion>13.3.4</AspireVersion>
   </PropertyGroup>
 </Project>
