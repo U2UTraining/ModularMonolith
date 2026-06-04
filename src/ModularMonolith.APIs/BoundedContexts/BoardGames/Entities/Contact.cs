@@ -1,7 +1,4 @@
-﻿using ModularMonolith.APIs.EFCore.Auditability;
-using ModularMonolith.APIs.EFCore.SoftDelete;
-
-namespace ModularMonolith.APIs.BoundedContexts.BoardGames.Entities;
+﻿namespace ModularMonolith.APIs.BoundedContexts.BoardGames.Entities;
 
 /// <summary>
 /// Entity representing a contact person for a publisher.
@@ -11,6 +8,7 @@ public sealed class Contact
 , IAggregate<Publisher>
 , IAuditability
 , ISoftDeletable
+, IHasRowVersion
 {
   // Contacts can only be created through publisher
   internal Contact(

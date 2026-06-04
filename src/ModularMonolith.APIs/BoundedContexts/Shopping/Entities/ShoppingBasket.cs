@@ -5,6 +5,7 @@ public sealed class ShoppingBasket
 , IAggregateRoot
 , IAuditability
 , ISoftDeletable
+, IHasRowVersion
 {
   public ShoppingBasket(PK<int> id) 
   : base(id) 

@@ -1,13 +1,11 @@
-﻿using ModularMonolith.APIs.EFCore.Auditability;
-using ModularMonolith.APIs.EFCore.SoftDelete;
-
-namespace ModularMonolith.APIs.BoundedContexts.Shopping.Entities;
+﻿namespace ModularMonolith.APIs.BoundedContexts.Shopping.Entities;
 
 public sealed class BasketItem
 : EntityBase<PK<int>>
 , IAggregate<ShoppingBasket>
 , IAuditability
 , ISoftDeletable
+, IHasRowVersion
 {
   public BasketItem(PK<int> id)
   : base(id) 

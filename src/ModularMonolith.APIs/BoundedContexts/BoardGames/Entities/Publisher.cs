@@ -1,7 +1,4 @@
-﻿using ModularMonolith.APIs.EFCore.Auditability;
-using ModularMonolith.APIs.EFCore.SoftDelete;
-
-namespace ModularMonolith.APIs.BoundedContexts.BoardGames.Entities;
+﻿namespace ModularMonolith.APIs.BoundedContexts.BoardGames.Entities;
 
 /// <summary>
 /// Entity representing a publisher of board games.
@@ -12,6 +9,7 @@ public sealed class Publisher
 , IAggregateRoot
 , IAuditability
 , ISoftDeletable
+, IHasRowVersion
 {
   /// <summary>
   /// Ctor for use by EF Core

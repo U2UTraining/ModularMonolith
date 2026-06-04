@@ -9,6 +9,7 @@ public static class EntityConfigurationExtensions
   )
   where T 
   : class
+  , IHasRowVersion
   {
     entity
       .Property<byte[]>(columnName)

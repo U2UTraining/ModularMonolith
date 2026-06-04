@@ -10,6 +10,7 @@ public sealed class BoardGame
 , IAggregateRoot
 , IAuditability
 , ISoftDeletable
+, IHasRowVersion
 {
   private static Money DefaultGamePrice { get; } = new(50M, CurrencyName.EUR);
 

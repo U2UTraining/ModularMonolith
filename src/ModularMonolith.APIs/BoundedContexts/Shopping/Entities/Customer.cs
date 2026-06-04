@@ -1,13 +1,11 @@
-﻿using ModularMonolith.APIs.EFCore.Auditability;
-using ModularMonolith.APIs.EFCore.SoftDelete;
-
-namespace ModularMonolith.APIs.BoundedContexts.Shopping.Entities;
+﻿namespace ModularMonolith.APIs.BoundedContexts.Shopping.Entities;
 
 public sealed class Customer 
 : EntityBase<PK<int>>
 , IAggregate<ShoppingBasket>
 , IAuditability
 , ISoftDeletable
+, IHasRowVersion
 {
   [SetsRequiredMembers]
   internal Customer(

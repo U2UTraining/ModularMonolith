@@ -1,7 +1,4 @@
-﻿using ModularMonolith.APIs.EFCore.Auditability;
-using ModularMonolith.APIs.EFCore.SoftDelete;
-
-namespace ModularMonolith.APIs.BoundedContexts.Currencies.Entities;
+﻿namespace ModularMonolith.APIs.BoundedContexts.Currencies.Entities;
 
 /// <summary>
 /// Represents a currency with its value in euros. The value of the euro 
@@ -14,6 +11,7 @@ public sealed class Currency
 , IAggregateRoot
 , IAuditability
 , ISoftDeletable
+, IHasRowVersion
 {
   public Currency(
     PK<CurrencyName> id
@@ -33,9 +31,9 @@ public sealed class Currency
     }
     PositiveDecimal oldValueInEuro = this.ValueInEuro;
     ValueInEuro = valueInEuro;
-    RegisterDomainEvent(new CurrencyValueInEuroHasChangedDomainEvent(
-      Id.Key, oldValueInEuro, ValueInEuro
-    ));
+    //RegisterDomainEvent(new CurrencyValueInEuroHasChangedDomainEvent(
+    //  Id.Key, oldValueInEuro, ValueInEuro
+    //));
   }
 
   public static CurrencyName Parse(string currencyAsString) 

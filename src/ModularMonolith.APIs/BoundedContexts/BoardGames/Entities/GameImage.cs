@@ -1,7 +1,4 @@
-﻿using ModularMonolith.APIs.EFCore.Auditability;
-using ModularMonolith.APIs.EFCore.SoftDelete;
-
-namespace ModularMonolith.APIs.BoundedContexts.BoardGames.Entities;
+﻿namespace ModularMonolith.APIs.BoundedContexts.BoardGames.Entities;
 
 /// <summary>
 /// Entity representing an image of a board game.
@@ -15,6 +12,7 @@ public sealed class GameImage
 , IAggregate<BoardGame>
 , IAuditability
 , ISoftDeletable
+, IHasRowVersion
 {
   internal GameImage(PK<int> id, Uri imageLocation)
   : base(id) 
