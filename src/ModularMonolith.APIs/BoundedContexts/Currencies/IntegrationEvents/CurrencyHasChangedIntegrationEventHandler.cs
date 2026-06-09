@@ -5,7 +5,7 @@
 , lifetime: ServiceLifetime.Scoped
 , methodNameHint: "AddCurrencyServices")]
 
-public class CurrencyHasChangedIntegrationEventHandler
+internal sealed class CurrencyHasChangedIntegrationEventHandler
   : IIntegrationEventHandler<CurrencyHasChangedIntegrationEvent>
 {
   private readonly ICommandSender _commandSender;

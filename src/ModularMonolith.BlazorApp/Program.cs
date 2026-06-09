@@ -17,8 +17,6 @@ using ModularMonolith.ServiceDefaults;
 
 using OpenTelemetryDemo.ServiceDefaults.Meters;
 
-using CurrencyHasChangedIntegrationEventHandler = ModularMonolith.APIs.BoundedContexts.Currencies.IntegrationEvents.CurrencyHasChangedIntegrationEventHandler;
-
 namespace ModularMonolith.BlazorApp;
 
 public static partial class Program
