@@ -51,7 +51,7 @@ public partial class Worker
     BoardGame qwirkle = _999Games.CreateGame(
       new BoardGameName("Qwirkle")
     , new Money(29.95M, CurrencyName.EUR));
-    qwirkle.SetImage(new Uri("https://u2ublogimages.blob.core.windows.net/cleanarchitecture/GamesStore_Qwirkle.png"));
+    qwirkle.SetImage(new Uri("https://sademospeter2026.blob.core.windows.net/images/Qwirkle.jpg"));
     _999Games.AddContact(
       firstName: new NonEmptyString("Bram")
     , lastName: new NonEmptyString("De Bakker")
@@ -69,7 +69,7 @@ public partial class Worker
     BoardGame rummikub = _Goliath.CreateGame(
       new BoardGameName("Rummikub")
     , new Money(28.95M, CurrencyName.EUR));
-    rummikub.SetImage(new Uri("https://u2ublogimages.blob.core.windows.net/cleanarchitecture/GamesStore_Rummikub.jpg"));
+    rummikub.SetImage(new Uri("https://sademospeter2026.blob.core.windows.net/images/Rummicub.jpg"));
     _Goliath.AddContact(
       firstName: new NonEmptyString("Peter")
     , lastName: new NonEmptyString("Himschoot")
@@ -87,7 +87,7 @@ public partial class Worker
     BoardGame catan = _DaysOfWonder.CreateGame(
       new BoardGameName("Catan")
     , new Money(34.95M, CurrencyName.EUR));
-    catan.SetImage(new Uri("https://u2ublogimages.blob.core.windows.net/cleanarchitecture/GamesStore_SettlersOfCatan.jpg"));
+    catan.SetImage(new Uri("https://sademospeter2026.blob.core.windows.net/images/Catan.jpg"));
 
     await dbContext.Publishers.AddRangeAsync([
       _999Games, _Goliath, _DaysOfWonder
