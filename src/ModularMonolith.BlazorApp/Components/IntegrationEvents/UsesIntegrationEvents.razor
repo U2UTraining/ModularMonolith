@@ -29,12 +29,16 @@
 
   public async ValueTask DisposeAsync()
   {
-    if (_source is not null)
+    try
     {
-      await JSRuntime
-      .InvokeAsync<IJSObjectReference>("unregisterForSse", _source);
-      _source = null;
+      if (_source is not null)
+      {
+        await JSRuntime
+        .InvokeAsync<IJSObjectReference>("unregisterForSse", _source);
+        _source = null;
+      }
     }
+    catch { }
   }
 
   [JSInvokable]
