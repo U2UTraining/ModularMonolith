@@ -15,6 +15,11 @@ public static class GamesEndpoints
       //  .Produces(StatusCodes.Status400BadRequest)
       //  ;
 
+
+      // TODO: Expose as QUERY method
+      // https://medium.com/@rajat1705/http-query-the-new-method-that-fixes-a-decades-old-problem-d518cabe6c5d
+      // https://www.rfc-editor.org/info/rfc10008/
+
       group.MapPost(pattern: "/", (
         GetGamesQuery query
       , GetGames handler
