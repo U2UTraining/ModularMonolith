@@ -1,23 +1,26 @@
-<Project Sdk="Aspire.AppHost.Sdk/13.4.4">
-    <PropertyGroup>
-        <OutputType>Exe</OutputType>
-        <!-- User Secrets -->
-        <UserSecretsId>0892e8da-684d-43d5-9f31-8f4cff889ad8</UserSecretsId>
-        <!-- Source Generator should emit to disk -->
-        <EmitCompilerGeneratedFiles>true</EmitCompilerGeneratedFiles>
-    </PropertyGroup>
-    <ItemGroup>
-        <PackageReference Include="Aspire.Hosting.Azure" />
-        <PackageReference Include="Aspire.Hosting.Azure.Sql" />
-        <PackageReference Include="Aspire.Hosting.Docker" />
-    </ItemGroup>
-    <ItemGroup>
-        <PackageReference Include="Aspire.Hosting.Redis" />
-    </ItemGroup>
-    <ItemGroup>
-        <ProjectReference Include="..\ModularMonolith.APIs\ModularMonolith.APIs.csproj" />
-        <ProjectReference Include="..\ModularMonolith.BlazorApp\ModularMonolith.BlazorApp.csproj" />
-        <ProjectReference Include="..\ModularMonolith.MigrationService\ModularMonolith.MigrationService.csproj" />
-        <ProjectReference Include="..\ModularMonolith.Smtp4Dev.Hosting\ModularMonolith.Smtp4Dev.Hosting.csproj" IsAspireProjectResource="false" />
-    </ItemGroup>
+<Project Sdk="Aspire.AppHost.Sdk/13.6.5">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <!-- User Secrets -->
+    <UserSecretsId>0892e8da-684d-43d5-9f31-8f4cff889ad8</UserSecretsId>
+    <!-- Source Generator should emit to disk -->
+    <EmitCompilerGeneratedFiles>true</EmitCompilerGeneratedFiles>
+    <AspireUseCliBundle>true</AspireUseCliBundle>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Aspire.Hosting.Azure" />
+    <PackageReference Include="Aspire.Hosting.Azure.Sql" />
+    <PackageReference Include="Aspire.Hosting.Docker" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Aspire.Hosting.Redis" />
+    <PackageReference Include="MessagePack" />
+    <PackageReference Include="System.Security.Cryptography.Pkcs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\ModularMonolith.APIs\ModularMonolith.APIs.csproj" />
+    <ProjectReference Include="..\ModularMonolith.BlazorApp\ModularMonolith.BlazorApp.csproj" />
+    <ProjectReference Include="..\ModularMonolith.MigrationService\ModularMonolith.MigrationService.csproj" />
+    <ProjectReference Include="..\ModularMonolith.Smtp4Dev.Hosting\ModularMonolith.Smtp4Dev.Hosting.csproj" IsAspireProjectResource="false" />
+  </ItemGroup>
 </Project>

@@ -11,7 +11,7 @@ public sealed class ShoppingBasket
   : base(id) 
   {
     State = ShoppingBasketState.Open;
-    RegisterDomainEvent(new ShoppingBasketHasBeenCreatedDomainEvent(this));
+    //RegisterDomainEvent(new ShoppingBasketHasBeenCreatedDomainEvent(this));
   }
 
   public ShoppingBasketState State
@@ -39,9 +39,9 @@ public sealed class ShoppingBasket
     State = ShoppingBasketState.CheckedOut;
     Customer = new Customer(default, new FirstName( "Jefke"), new LastName("Versmossen"));
     Customer.MoveToNewAddress(new Address(new StreetName("ResearchPark 110"), new CityName("Zellik")));
-    RegisterDomainEvent(
-      new ShoppingBasketHasCheckedOutDomainEvent(
-        ShoppingBasketId: Id));
+    //RegisterDomainEvent(
+    //  new ShoppingBasketHasCheckedOutDomainEvent(
+    //    ShoppingBasketId: Id));
   }
 
   public void AddGame(PK<int> boardGameId, Money price)
@@ -56,10 +56,10 @@ public sealed class ShoppingBasket
         BoardGameId = boardGameId
       , Price = price 
       });
-    RegisterDomainEvent(
-      new ShoppingBasketHasNewGameDomainEvent(
-        this,
-        boardGameId));
+    //RegisterDomainEvent(
+    //  new ShoppingBasketHasNewGameDomainEvent(
+    //    this,
+    //    boardGameId));
   }
 
   public void SyncGamePrices(CurrencyName currency, decimal factor)
