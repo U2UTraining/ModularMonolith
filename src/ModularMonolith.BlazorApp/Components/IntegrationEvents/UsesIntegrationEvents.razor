@@ -21,9 +21,17 @@
 
   protected override async Task OnInitializedAsync()
   {
-    _source = await JSRuntime
-      .InvokeAsync<IJSObjectReference>("registerForSse"
-      , DotNetObjectReference.Create(this));
+    try
+    {
+      _source = await JSRuntime
+        .InvokeAsync<IJSObjectReference>("registerForSse"
+        , DotNetObjectReference.Create(this));
+    }
+    catch (Microsoft.JSInterop.JSDisconnectedException)
+    {
+      // A disconnected circuit can no longer receive integration events.
+    }
+
     await base.OnInitializedAsync();
   }
 
@@ -34,11 +42,14 @@
       if (_source is not null)
       {
         await JSRuntime
-        .InvokeAsync<IJSObjectReference>("unregisterForSse", _source);
+          .InvokeVoidAsync("unregisterForSse", _source);
         _source = null;
       }
     }
-    catch { }
+    catch (Microsoft.JSInterop.JSDisconnectedException)
+    {
+      // The circuit may already be gone when the component is disposed.
+    }
   }
 
   [JSInvokable]
