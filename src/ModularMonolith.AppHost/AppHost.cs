@@ -1,5 +1,6 @@
 using Aspire.Hosting.Azure;
 using Aspire.Hosting.Docker;
+using Aspire.Hosting.Dotnet;
 
 using Microsoft.Extensions.Hosting;
 using ModularMonolith.Smtp4Dev.Hosting;
@@ -32,8 +33,8 @@ internal static class Program
     IResourceBuilder<AzureSqlDatabaseResource> shoppingDb =
       sql.AddDatabase("mm-shopping-db");
 
-    IResourceBuilder<ProjectResource> migrations =
-      builder.AddProject<Projects.ModularMonolith_MigrationService>("migrationservice")
+    IResourceBuilder<DotnetProjectResource> migrations =
+      builder.AddDotnetProject("migrationservice", "../ModularMonolith.MigrationService/ModularMonolith.MigrationService.csproj")
         .WithReference(currencyDb)
         .WaitFor(currencyDb)
         .WithReference(gamesDb)
@@ -42,16 +43,16 @@ internal static class Program
         .WaitFor(shoppingDb)
         ;
 
-    IResourceBuilder<ProjectResource> apis =
-      builder.AddProject<Projects.ModularMonolith_APIs>("modular-monolith-apis")
+    IResourceBuilder<DotnetProjectResource> apis =
+      builder.AddDotnetProject("modular-monolith-apis", "../ModularMonolith.APIs/ModularMonolith.APIs.csproj")
         .WithReference(currencyDb)
         .WithReference(gamesDb)
         .WithReference(shoppingDb)
         .WaitForCompletion(migrations)
         ;
 
-    IResourceBuilder<ProjectResource> ui =
-      builder.AddProject<Projects.ModularMonolith_BlazorApp>("modular-monolith-ui")
+    IResourceBuilder<DotnetProjectResource> ui =
+      builder.AddDotnetProject("modular-monolith-ui", "../ModularMonolith.BlazorApp/ModularMonolith.BlazorApp.csproj")
         .WithReference(apis)
         .WaitFor(apis)
         ;

@@ -1,4 +1,4 @@
-<Project Sdk="Aspire.AppHost.Sdk/13.6.5">
+<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <OutputType>Exe</OutputType>
     <!-- User Secrets -->
@@ -8,18 +8,18 @@
     <AspireUseCliBundle>true</AspireUseCliBundle>
   </PropertyGroup>
   <ItemGroup>
+    <PackageReference Include="Aspire.Hosting.AppHost" />
     <PackageReference Include="Aspire.Hosting.Azure" />
     <PackageReference Include="Aspire.Hosting.Azure.Sql" />
     <PackageReference Include="Aspire.Hosting.Docker" />
+    <PackageReference Include="Aspire.Hosting.Dotnet" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Aspire.Hosting.Redis" />
     <PackageReference Include="MessagePack" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\ModularMonolith.APIs\ModularMonolith.APIs.csproj" />
-    <ProjectReference Include="..\ModularMonolith.BlazorApp\ModularMonolith.BlazorApp.csproj" />
-    <ProjectReference Include="..\ModularMonolith.MigrationService\ModularMonolith.MigrationService.csproj" />
-    <ProjectReference Include="..\ModularMonolith.Smtp4Dev.Hosting\ModularMonolith.Smtp4Dev.Hosting.csproj" IsAspireProjectResource="false" />
+    <!-- Hosting integration library (not a resource). Resource projects are added via AddDotnetProject in AppHost.cs. -->
+    <ProjectReference Include="..\ModularMonolith.Smtp4Dev.Hosting\ModularMonolith.Smtp4Dev.Hosting.csproj" />
   </ItemGroup>
 </Project>
